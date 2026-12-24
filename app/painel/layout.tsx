@@ -13,6 +13,7 @@ export default async function Painel({ children }: { children: ReactNode }) {
         <Link href="/painel" className="marca">{app.nome}</Link>
         <nav>{menu.map((m) => <Link key={m.href} href={m.href}>{m.rotulo}</Link>)}</nav>
         <div className="quem"><span>{s.nome}<small>{NOME_PAPEL[s.papel]} · {s.escola}</small></span>
+          <Link href="/senha">Minha senha</Link>
           <Acao url="/api/sair" irPara="/entrar">Sair</Acao></div>
       </header>
       <main className="conteudo">{children}</main>

@@ -7,7 +7,7 @@ import { abrirPedido, avancarPedido, criarAluno, criarTurma, matricular } from '
 export async function criarExemplo() {
   const g = await criarEscola({ escola: 'Escola Técnica Modelo', nome: 'Gustavo Prado', email: 'gestor@exemplo.br', senha })
   const gestor = (await buscarSessao(await abrirSessao(g.usuarioId)))!
-  const sec = await criarUsuario(gestor, { nome: 'Marina Lopes', email: 'secretaria@exemplo.br', senha, papel: 'secretaria' })
+  const sec = await criarUsuario(gestor, { nome: 'Marina Lopes', email: 'secretaria@exemplo.br', senha, papel: 'secretaria' }, false)
   const s = (await buscarSessao(await abrirSessao(sec.id)))!
   const [{ ano }] = await consultar<{ ano: number }>('select extract(year from hoje())::int ano')
   const turmas: string[] = []
