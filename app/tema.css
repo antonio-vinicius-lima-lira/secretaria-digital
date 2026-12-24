@@ -1,0 +1,13 @@
+:root { --texto: 'Archivo Variable'; --cor: #27348b; --suave: #e5e8f7; --fundo: #eef0f4; --linha: #cfd4e0; --raio: 3px }
+.topo { border-top: 5px solid #d9382c }
+.inicio { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 0 clamp(1.2rem, 7vw, 6rem); background: #fff; border-top: 8px solid #d9382c }
+.inicio header { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0 }
+.abre { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: 2rem 0 } .abre > div { display: grid; gap: 1.2rem; font-size: 1.12rem }
+.abre h1 { font-size: clamp(2.3rem, 1.2rem + 4.2vw, 4.3rem); font-weight: 780; color: var(--cor); font-stretch: 88%; line-height: 1.02 }
+.ficha { background: #fdf3c9; padding: 1.8rem; display: grid; gap: .9rem; border: 1px solid #d8c67c; box-shadow: 6px 6px 0 #27348b } .ficha label { font-weight: 700; font-size: 1.25rem } .ficha input { font-size: 1.15rem; padding: .75rem; letter-spacing: .06em; text-transform: uppercase } .ficha button { padding: .75rem }
+.inicio footer { padding: 1.2rem 0; color: var(--fraca); font-size: .9rem }
+.ocupacao { background: var(--papel); border: 1px solid var(--linha) } .ocupacao li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(80px, 2fr) 5rem 5.5rem; gap: 1rem; align-items: center; padding: .7rem 1rem } .ocupacao li + li { border-top: 1px solid var(--linha) } .ocupacao small { display: block } .ocupacao li > span { font-variant-numeric: tabular-nums; justify-self: start }
+meter { width: 100%; height: 14px; appearance: none; background: var(--suave); border: 0 } meter::-webkit-meter-bar { background: var(--suave); border: 0; border-radius: 0; height: 14px } meter::-webkit-meter-optimum-value { background: var(--cor) } meter::-moz-meter-bar { background: var(--cor) }
+.busca { display: flex; gap: .5rem } .paginas { display: flex; gap: 1.2rem }
+.passos { margin: 0; padding: 0; list-style: none; border-left: 4px solid var(--linha) } .passos li { padding: .5rem 0 .5rem 1.1rem; color: var(--fraca) } .passos .feito { color: var(--tinta); font-weight: 650; box-shadow: -4px 0 0 var(--cor) } .passos [aria-current] { font-size: 1.2rem }
+@media (max-width: 760px) { .abre { grid-template-columns: minmax(0, 1fr); align-content: start } .ocupacao li { grid-template-columns: 1fr auto; gap: .4rem .8rem } .ocupacao meter { grid-column: 1 / -1; order: 3 } }

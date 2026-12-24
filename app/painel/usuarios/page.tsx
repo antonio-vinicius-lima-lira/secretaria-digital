@@ -1,0 +1,38 @@
+import { Campo } from '../../../components/Campo.tsx'
+import { Acao, Formulario } from '../../../components/Formulario.tsx'
+import { app, NOME_PAPEL, type Papel } from '../../../lib/config.ts'
+import { listarUsuarios } from '../../../lib/contas.ts'
+import { exigir } from '../../../lib/web.ts'
+
+export const metadata = { title: 'Usuários' }
+
+export default async function Usuarios() {
+  const s = await exigir('gestor')
+  const lista = await listarUsuarios(s)
+  return (
+    <>
+      <h1>Usuários</h1>
+      <div className="colunas">
+        <section className="rolar">
+          <table>
+            <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Acesso</th></tr></thead>
+            <tbody>{lista.map((u) => (
+              <tr key={u.id} className={u.ativo ? '' : 'apagado'}>
+                <td>{u.nome}</td><td>{u.email}</td><td>{NOME_PAPEL[u.papel as Papel]}</td>
+                <td>{u.id === s.usuarioId ? 'Você' : <Acao url={`/api/usuarios/${u.id}`} metodo="PATCH" dados={{ ativo: !u.ativo }}>{u.ativo ? 'Bloquear' : 'Liberar'}</Acao>}</td>
+              </tr>))}</tbody>
+          </table>
+        </section>
+        <aside>
+          <h2>Novo usuário</h2>
+          <Formulario url="/api/usuarios" botao="Adicionar" sucesso="Usuário criado">
+            <Campo rotulo="Nome" name="nome" />
+            <Campo rotulo="E-mail" name="email" type="email" />
+            <Campo rotulo="Perfil"><select name="papel">{app.papeis.map((p) => <option key={p} value={p}>{NOME_PAPEL[p]}</option>)}</select></Campo>
+            <Campo rotulo="Senha inicial" name="senha" type="password" minLength={8} autoComplete="new-password" />
+          </Formulario>
+        </aside>
+      </div>
+    </>
+  )
+}
