@@ -19,7 +19,8 @@ export default async function Usuarios() {
             <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Acesso</th><th>Senha</th></tr></thead>
             <tbody>{lista.map((u) => (
               <tr key={u.id} className={u.ativo ? '' : 'apagado'}>
-                <td>{u.nome}</td><td>{u.email}</td><td>{NOME_PAPEL[u.papel as Papel]}</td>
+                <td>{u.nome}{u.id !== s.usuarioId && <details className="corrigir"><summary>Corrigir</summary><Formulario url={`/api/usuarios/${u.id}`} metodo="PUT" botao="Salvar">
+                  <Campo rotulo="Nome" name="nome" defaultValue={u.nome} /><Campo rotulo="E-mail" name="email" type="email" defaultValue={u.email} /></Formulario></details>}</td><td>{u.email}</td><td>{NOME_PAPEL[u.papel as Papel]}</td>
                 <td>{u.id === s.usuarioId ? 'Você' : <Acao url={`/api/usuarios/${u.id}`} metodo="PATCH" dados={{ ativo: !u.ativo }}>{u.ativo ? 'Bloquear' : 'Liberar'}</Acao>}</td>
                 <td>{u.id !== s.usuarioId && <NovaSenha id={u.id} nome={u.nome.split(' ')[0]} />}</td>
               </tr>))}</tbody>

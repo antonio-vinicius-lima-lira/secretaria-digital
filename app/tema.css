@@ -11,3 +11,7 @@ meter { width: 100%; height: 14px; appearance: none; background: var(--suave); b
 .busca { display: flex; gap: .5rem } .paginas { display: flex; gap: 1.2rem }
 .passos { margin: 0; padding: 0; list-style: none; border-left: 4px solid var(--linha) } .passos li { padding: .5rem 0 .5rem 1.1rem; color: var(--fraca) } .passos .feito { color: var(--tinta); font-weight: 650; box-shadow: -4px 0 0 var(--cor) } .passos [aria-current] { font-size: 1.2rem }
 @media (max-width: 760px) { .abre { grid-template-columns: minmax(0, 1fr); align-content: start } .ocupacao li { grid-template-columns: 1fr auto; gap: .4rem .8rem } .ocupacao meter { grid-column: 1 / -1; order: 3 } }
+.editar { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: .8rem 1rem; max-width: 620px } .editar summary, .corrigir summary { cursor: pointer; font-weight: 600; color: var(--cor) } .editar[open] > summary { margin-bottom: 1rem } .editar .form + * { margin-top: 1rem }
+.corrigir summary { font-size: .85rem } .corrigir .form { min-width: 150px; margin-top: .5rem }
+button.perigo { background: #a3261b; border-color: #a3261b; color: #fff } button.perigo:hover { background: #82190f } button.leve.perigo { background: none; color: #a3261b } button.leve.perigo:hover { background: #fbe9e7 } button.perigo:disabled { opacity: .5 }
+.confirmar { display: grid; gap: .7rem; justify-items: start; max-width: 420px } aside > .acao, aside > .confirmar { margin-top: .8rem }

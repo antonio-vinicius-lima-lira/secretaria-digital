@@ -37,7 +37,7 @@ Para recomeçar do zero, pare o sistema e apague a pasta `.dados`.
 npm test
 ```
 
-São 28 testes, que rodam em um PostgreSQL de verdade: embutido no computador e versão 16 no GitHub Actions.
+São 35 testes, que rodam em um PostgreSQL de verdade: embutido no computador e versão 16 no GitHub Actions.
 
 ## Como foi organizado
 
@@ -45,6 +45,7 @@ São 28 testes, que rodam em um PostgreSQL de verdade: embutido no computador e 
 |---|---|
 | `db/` | Tabelas e índices em SQL, aplicados em ordem por `lib/migrar.ts` |
 | `lib/secretaria.ts` | Regras do sistema e consultas SQL |
+| `lib/editar.ts` | Corrigir e apagar aluno, turma, pedido e conta |
 | `lib/contas.ts` | Escolas, usuários, login e limite do plano |
 | `lib/web.ts` | Sessão, permissão, validação e erros de todas as rotas |
 | `app/api/` | Rotas da API |
@@ -57,12 +58,15 @@ Todas pedem login e recebem JSON.
 | Método | Rota |
 |---|---|
 | GET, POST | `/api/turmas` |
+| PATCH, DELETE | `/api/turmas/:id` |
 | GET, POST | `/api/alunos?busca=&pagina=` |
 | GET | `/api/alunos/exportar` |
+| PATCH, DELETE | `/api/alunos/:id` |
 | PUT, DELETE | `/api/alunos/:id/matricula` |
 | GET, POST | `/api/alunos/:id/pedidos` |
-| PATCH | `/api/pedidos/:id` |
+| PATCH, DELETE | `/api/pedidos/:id` |
 | GET, POST | `/api/usuarios` |
+| PUT, PATCH | `/api/usuarios/:id` |
 | POST | `/api/usuarios/:id/senha` |
 
 ## Decisões
@@ -70,6 +74,7 @@ Todas pedem login e recebem JSON.
 - **Duas pessoas não ocupam a mesma última vaga.** A turma é travada com `select ... for update`; o teste dispara 10 matrículas simultâneas para 3 vagas.
 - **Um aluno só tem uma matrícula ativa**, garantido por índice único parcial.
 - **Dois atendentes não pulam etapa do pedido:** a atualização só vale se a etapa ainda for a que a pessoa viu.
+- **Apagar é só para erro de cadastro:** turma com alunos e aluno que já recebeu documento não podem ser apagados.
 - **O CSV neutraliza fórmulas**, para um nome começado com `=` não executar no Excel.
 - **Uma escola não acessa dados da outra.** As consultas filtram pela escola da sessão, e chaves estrangeiras compostas (`escola_id, id`) ligam os cadastros principais, então o banco recusa misturas nelas.
 - **Senha com scrypt, sessão em cookie `HttpOnly` com prefixo `__Host-`** e só o hash do token no banco. Sem "manter conectado", a sessão cai com duas horas parada ou ao fechar o navegador.

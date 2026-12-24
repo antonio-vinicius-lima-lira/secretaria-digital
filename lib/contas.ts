@@ -19,7 +19,7 @@ export interface Sessao {
 }
 
 const senha = z.string().max(200)
-const email = z.string().trim().toLowerCase().pipe(z.email('E-mail inválido'))
+export const email = z.string().trim().toLowerCase().pipe(z.email('E-mail inválido'))
 export const texto = (max = 120) => z.string().trim().min(1, 'Preencha este campo').max(max)
 
 export const novaEscola = z.object({ escola: texto(), nome: texto(), email, senha })
@@ -116,6 +116,13 @@ export async function criarUsuario(s: Sessao, d: z.infer<typeof novoUsuario>, tr
     'insert into usuarios (escola_id, nome, email, senha_hash, papel, trocar_senha) values ($1, $2, $3, $4, $5, $6) returning id',
     [s.escolaId, d.nome, d.email, await gerarHash(d.senha), d.papel, trocar])
   return u
+}
+
+/** A escola de exemplo é usada por todos os visitantes: dá para criar, mas não para mudar nem apagar. */
+export async function conferirEscolaAberta(s: Sessao) {
+  if (process.env.DEMO !== '1') return
+  const [demo] = await consultar('select 1 from usuarios where escola_id = $1 and email = any($2::text[]) limit 1', [s.escolaId, app.exemplo.map((c) => c.email)])
+  if (demo) throw new ErroHttp(403, 'Na escola de demonstração não dá para mudar nem apagar, porque várias pessoas usam. Crie a sua escola para testar.')
 }
 
 /** Na demonstração pública, ninguém tranca as contas de teste para os próximos visitantes. */
