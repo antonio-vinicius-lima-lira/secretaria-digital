@@ -1,4 +1,4 @@
-import { createHash, randomBytes, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto'
+import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto'
 import { promisify } from 'node:util'
 
 const derivar = promisify(scrypt) as (senha: string, sal: Buffer, n: number, o: ScryptOptions) => Promise<Buffer>
@@ -35,6 +35,9 @@ export function senhaFraca(senha: string, pessoais: string[] = []): string | nul
   if (partes.some((p) => s.includes(p) && s.replace(p, '').replace(/\d/g, '').length < 5)) return 'Não use o seu nome ou e-mail como senha'
   return null
 }
+
+const LETRAS = 'abcdefghjkmnpqrstuvwxyz23456789' // sem 0, o, 1, i e l, que confundem no papel
+export const senhaInicial = () => Array.from({ length: MINIMO }, () => LETRAS[randomInt(LETRAS.length)]).join('')
 
 export const novoToken = () => randomBytes(32).toString('base64url')
 export const hashToken = (t: string) => createHash('sha256').update(t).digest('hex')

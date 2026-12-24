@@ -3,7 +3,7 @@ import { app, type Papel } from './config.ts'
 import { banco, consultar, type Conexao } from './db.ts'
 import { ErroHttp, naoEncontrado } from './erros.ts'
 import { LOCAL, tentar, type Origem } from './limite.ts'
-import { conferirSenha, gerarHash, hashAntigo, hashToken, novoToken, senhaFraca } from './senha.ts'
+import { conferirSenha, gerarHash, hashAntigo, hashToken, novoToken, senhaFraca, senhaInicial } from './senha.ts'
 
 export interface Sessao {
   usuarioId: string
@@ -139,6 +139,20 @@ export async function conferirLimite(c: Conexao, s: Sessao, tabela: 'turmas' | '
   if (p.limite === null) return
   const [{ n }] = await c.query<{ n: number }>(`select count(*) n from ${tabela} where escola_id = $1`, [s.escolaId])
   if (n >= p.limite) throw new ErroHttp(402, `O plano ${p.nome} vai até ${p.limite} ${tabela}`)
+}
+
+/** O gestor gera uma senha para quem esqueceu. Ela volta só nesta resposta e vale até o próximo acesso, quando a pessoa cria a dela. */
+export async function redefinirSenha(s: Sessao, id: string): Promise<{ senha: string }> {
+  if (id === s.usuarioId) throw new ErroHttp(422, 'Troque a própria senha em “Minha senha”')
+  await protegerDemo(id)
+  const senha = senhaInicial()
+  const [u] = await consultar<{ email: string }>(
+    'update usuarios set senha_hash = $3, trocar_senha = true where escola_id = $1 and id = $2 returning lower(email) email', [s.escolaId, id, await gerarHash(senha)])
+  if (!u) throw naoEncontrado('Usuário')
+  await consultar('delete from sessoes where usuario_id = $1', [id])
+  // Quem esqueceu a senha costuma ter errado várias vezes: a nova precisa funcionar na hora.
+  await consultar('delete from tentativas_login where email = $1', [u.email])
+  return { senha }
 }
 
 /** Troca a senha e derruba as outras sessões. Devolve o token da sessão nova. */

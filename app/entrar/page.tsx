@@ -25,6 +25,7 @@ export default function Entrar() {
           <p>Senha de todas: <code>{SENHA_EXEMPLO}</code></p>
         </section>
       )}
+      <p><small>Esqueceu a senha? Peça uma nova ao gestor da escola.</small></p>
       <p>Sua escola ainda não usa? <Link href="/cadastro">Criar conta da escola</Link></p>
     </main>
   )
