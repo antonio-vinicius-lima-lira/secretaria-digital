@@ -37,7 +37,7 @@ Para recomeçar do zero, pare o sistema e apague a pasta `.dados`.
 npm test
 ```
 
-São 35 testes, que rodam em um PostgreSQL de verdade: embutido no computador e versão 16 no GitHub Actions.
+São 38 testes, que rodam em um PostgreSQL de verdade: embutido no computador e versão 16 no GitHub Actions.
 
 ## Como foi organizado
 
@@ -46,6 +46,7 @@ São 35 testes, que rodam em um PostgreSQL de verdade: embutido no computador e 
 | `db/` | Tabelas e índices em SQL, aplicados em ordem por `lib/migrar.ts` |
 | `lib/secretaria.ts` | Regras do sistema e consultas SQL |
 | `lib/editar.ts` | Corrigir e apagar aluno, turma, pedido e conta |
+| `lib/backup.ts`, `lib/excel.ts` | Reúne os dados da escola e gera o arquivo Excel, sem biblioteca |
 | `lib/contas.ts` | Escolas, usuários, login e limite do plano |
 | `lib/web.ts` | Sessão, permissão, validação e erros de todas as rotas |
 | `app/api/` | Rotas da API |
@@ -57,6 +58,7 @@ Todas pedem login e recebem JSON.
 
 | Método | Rota |
 |---|---|
+| GET | `/api/backup` (Excel) |
 | GET, POST | `/api/turmas` |
 | PATCH, DELETE | `/api/turmas/:id` |
 | GET, POST | `/api/alunos?busca=&pagina=` |
